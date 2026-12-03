@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Legends: Bang Bang - Land of Dawn</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        mlbb: {
+                            dark: '#090d16',
+                            card: '#111827',
+                            gold: '#f59e0b',
+                            cyan: '#06b6d4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-mlbb-dark text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-mlbb-dark/80 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5 text-slate-950" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zm0 9l2.5-1.25L12 8.5l-2.5 1.25L12 11zm0 2.5l-5-2.5-5 2.5L12 22l10-8.5-5-2.5-5 2.5z"/>
+                        </svg>
+                    </div>
+                    <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-amber-300 via-amber-400 to-cyan-400 bg-clip-text text-transparent">
+                        MLBB<span class="text-slate-400 font-medium text-sm ml-1 hidden sm:inline">Land of Dawn</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#beranda" class="hover:text-amber-400 transition-colors">Beranda</a>
+                    <a href="#hero" class="hover:text-amber-400 transition-colors">Daftar Hero</a>
+                    <a href="#fitur" class="hover:text-amber-400 transition-colors">Fitur Game</a>
+                    <a href="#esports" class="hover:text-amber-400 transition-colors">Esports</a>
+                </nav>
+
+                <!-- CTA & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openDownloadModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-sm shadow-lg shadow-amber-500/20 transition-all active:scale-95">
+                        Main Sekarang
+                    </button>
+                    <button id="mobileMenuBtn" class="md:hidden p-2 rounded-xl bg-slate-800/80 text-slate-300 hover:text-white" aria-label="Toggle Menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden bg-slate-900/95 border-b border-slate-800 px-4 py-4 space-y-2">
+            <a href="#beranda" class="block px-4 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-amber-400 font-medium">Beranda</a>
+            <a href="#hero" class="block px-4 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-amber-400 font-medium">Daftar Hero</a>
+            <a href="#fitur" class="block px-4 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-amber-400 font-medium">Fitur Game</a>
+            <a href="#esports" class="block px-4 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800 hover:text-amber-400 font-medium">Esports</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden">
+        <!-- Background Glow Effects -->
+        <div class="absolute top-20 left-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        MOBA 5v5 Terbaik di Mobile
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight">
+                        Taklukkan <span class="bg-gradient-to-r from-amber-300 via-amber-500 to-cyan-400 bg-clip-text text-transparent">Land of Dawn</span> Bersama Timmu
+                    </h1>
+                    <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Pilih dari ratusan Hero legendaris, susun strategi terbaik dalam pertarungan 5v5 real-time, dan raih kemenangan menuju Mythical Glory!
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <button onclick="openDownloadModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold shadow-xl shadow-amber-500/25 transition-all active:scale-95">
+                            Unduh Gratis
+                        </button>
+                        <a href="#hero" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold transition-all text-center">
+                            Jelajahi Hero
+                        </a>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-white">120+</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Hero Unik</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-amber-400">5v5</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Pertarungan Klasik</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-black text-cyan-400">10 Detik</div>
+                            <div class="text-xs text-slate-400 mt-0.5">Matchmaking Cepat</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual Card -->
+                <div class="relative">
+                    <div class="rounded-3xl overflow-hidden border border-slate-700/60 bg-slate-900/90 shadow-2xl shadow-cyan-500/10 p-3">
+                        <img 
+                            src="https://placehold.co/800x520/0f172a/f59e0b?text=Mobile+Legends+5v5+Battle" 
+                            alt="Pertarungan Mobile Legends" 
+                            onerror="this.src='https://placehold.co/800x520/111827/38bdf8?text=Land+of+Dawn'"
+                            class="w-full h-auto rounded-2xl object-cover"
+                        >
+                        <div class="p-4 flex items-center justify-between gap-4">
+                            <div>
+                                <p class="text-xs text-cyan-400 font-semibold uppercase tracking-wider">Season Terbaru</p>
+                                <h3 class="text-lg font-bold text-white">Rise of the Legends</h3>
+                            </div>
+                            <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-400 text-xs font-bold border border-emerald-500/30">
+                                Server Aktif
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero Showcase Section -->
+    <section id="hero" class="py-20 bg-slate-900/40 border-y border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-3">Pilih <span class="text-amber-400">Hero</span> Andalanmu</h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Filter berdasarkan role untuk menemukan hero yang paling sesuai dengan gaya bermainmu.
+                </p>
+            </div>
+
+            <!-- Role Filter Buttons -->
+            <div id="roleFilters" class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+                <button data-role="all" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-amber-500 text-slate-950 transition-all">Semua</button>
+                <button data-role="Fighter" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">Fighter</button>
+                <button data-role="Mage" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">Mage</button>
+                <button data-role="Marksman" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">Marksman</button>
+                <button data-role="Assassin" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">Assassin</button>
+                <button data-role="Tank" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all">Tank</button>
+            </div>
+
+            <!-- Hero Grid -->
+            <div id="heroGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards rendered via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Features Section -->
+    <section id="fitur" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-3">Kenapa Memilih <span class="text-cyan-400">MLBB</span>?</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Dirancang khusus untuk pengalaman MOBA terbaik di perangkat mobile.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-amber-500/40 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Kontrol Responsif</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Joystick virtual yang presisi dan sistem auto-aim cerdas memudahkan eksekusi kombo skill dalam hitungan detik.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Kerja Sama Tim 5v5</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Koordinasikan serangan Turtle, Lord, dan ganking bersama teman satu squad menggunakan voice chat bawaan.</p>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Fair Play & Kompetitif</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Sistem matchmaking seimbang berdasarkan tier, memastikan kemenangan ditentukan murni oleh skill dan strategi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Esports Banner -->
+    <section id="esports" class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto rounded-3xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-amber-500/30 p-8 sm:p-12 text-center relative overflow-hidden">
+            <div class="relative z-10 max-w-2xl mx-auto space-y-5">
+                <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider">MPL & M-Series</span>
+                <h2 class="text-3xl sm:text-4xl font-black">Panggung Esports Terbesar di Asia Tenggara</h2>
+                <p class="text-slate-300 text-sm sm:text-base">
+                    Saksikan tim-tim profesional bertarung memperebutkan gelar juara dunia dan total hadiah jutaan dolar setiap musimnya.
+                </p>
+                <button onclick="showToast('Jadwal turnamen MPL terbaru telah ditambahkan ke pengingat!')" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition-all active:scale-95">
+                    Ikuti Info Turnamen
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 py-10 text-center text-slate-500 text-sm">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="font-semibold text-slate-300 mb-1">Mobile Legends: Bang Bang Fan Hub</p>
+            <p>&copy; 2026 Dibuat untuk penggemar Land of Dawn. Semua hak cipta milik masing-masing pemiliknya.</p>
+        </div>
+    </footer>
+
+    <!-- Download / Info Modal -->
+    <div id="downloadModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-bold text-white">Mulai Bermain MLBB</h3>
+                <button onclick="closeDownloadModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <p class="text-slate-400 text-sm">Pilih platform perangkatmu untuk mengunduh Mobile Legends: Bang Bang secara gratis.</p>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="showToast('Mengarahkan ke Google Play Store...')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition-all">
+                    Google Play
+                </button>
+                <button onclick="showToast('Mengarahkan ke Apple App Store...')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm transition-all">
+                    App Store
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-2xl bg-slate-800 border border-amber-500/40 text-white text-sm font-medium shadow-xl"></div>
+
+    <script>
+        // Data Hero Mobile Legends
+        const heroes = [
+            {
+                name: "Alucard",
+                role: "Fighter",
+                specialty: "Chase / Damage",
+                power: 88,
+                desc: "Pemburu iblis dengan lifesteal tinggi dan mobilitas mematikan di pertempuran jarak dekat.",
+                color: "from-amber-500 to-red-600"
+            },
+            {
+                name: "Kagura",
+                role: "Mage",
+                specialty: "Poke / Burst",
+                power: 92,
+                desc: "Pengendali payung Seimei yang mampu memberikan burst damage besar sekaligus kabur dari crowd control.",
+                color: "from-cyan-400 to-blue-600"
+            },
+            {
+                name: "Layla",
+                role: "Marksman",
+                specialty: "Finisher / Damage",
+                power: 85,
+                desc: "Penembak jitu dengan jangkauan serangan terjauh di late game yang mampu menghancurkan turret dengan cepat.",
+                color: "from-sky-400 to-indigo-600"
+            },
+            {
+                name: "Fanny",
+                role: "Assassin",
+                specialty: "Chase / Finisher",
+                power: 95,
+                desc: "Assassin dengan kabel baja berkecepatan tinggi yang sulit ditangkap oleh lawan.",
+                color: "from-purple-500 to-pink-600"
+            },
+            {
+                name: "Tigreal",
+                role: "Tank",
+                specialty: "Crowd Control",
+                power: 84,
+                desc: "Ksatria pelindung garis depan dengan kemampuan inisiasi tim yang mampu mengunci banyak musuh sekaligus.",
+                color: "from-emerald-400 to-teal-600"
+            },
+            {
+                name: "Chou",
+                role: "Fighter",
+                specialty: "Chase / Control",
+                power: 90,
+                desc: "Master kung fu dengan kelincahan tinggi untuk menculik hero inti lawan.",
+                color: "from-orange-400 to-amber-600"
+            }
+        ];
+
+        const heroGrid = document.getElementById('heroGrid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        // Render kartu hero
+        function renderHeroes(roleFilter = 'all') {
+            heroGrid.innerHTML = '';
+            const filtered = roleFilter === 'all' ? heroes : heroes.filter(h => h.role === roleFilter);
+
+            filtered.forEach(hero => {
+                const card = document.createElement('div');
+                card.className = 'rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-amber-500/40 overflow-hidden transition-all duration-300 hover:-translate-y-1 flex flex-col';
+                card.innerHTML = `
+                    <div class="h-32 bg-gradient-to-br ${hero.color} p-5 flex flex-col justify-between relative">
+                        <span class="self-start px-3 py-1 rounded-lg bg-black/40 backdrop-blur-sm text-xs font-bold text-white uppercase tracking-wider">
+                            ${hero.role}
+                        </span>
+                        <h3 class="text-2xl font-black text-white drop-shadow">${hero.name}</h3>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <p class="text-xs font-semibold text-amber-400 mb-1.5">${hero.specialty}</p>
+                            <p class="text-slate-400 text-sm leading-relaxed">${hero.desc}</p>
+                        </div>
+                        <div class="space-y-1.5 pt-2 border-t border-slate-800">
+                            <div class="flex justify-between text-xs font-medium">
+                                <span class="text-slate-400">Tingkat Kekuatan</span>
+                                <span class="text-white font-bold">${hero.power}/100</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-amber-400 to-cyan-400 rounded-full" style="width: ${hero.power}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                heroGrid.appendChild(card);
+            });
+        }
+
+        // Event listener filter role
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-amber-500', 'text-slate-950');
+                    b.classList.add('bg-slate-800', 'text-slate-300');
+                });
+                btn.classList.remove('bg-slate-800', 'text-slate-300');
+                btn.classList.add('bg-amber-500', 'text-slate-950');
+                renderHeroes(btn.dataset.role);
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Modal controls
+        function openDownloadModal() {
+            document.getElementById('downloadModal').classList.remove('hidden');
+        }
+        function closeDownloadModal() {
+            document.getElementById('downloadModal').classList.add('hidden');
+        }
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            closeDownloadModal();
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Inisialisasi awal
+        renderHeroes('all');
+    </script>
+</body>
+</html>
